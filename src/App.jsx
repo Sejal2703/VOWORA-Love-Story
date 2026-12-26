@@ -1,13 +1,33 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Sparkles, ImagePlus } from "lucide-react";
+import { Heart, Sparkles, ImagePlus, Share2 } from "lucide-react";
 
 export default function App() {
   const [step, setStep] = useState(0);
   const [person1, setPerson1] = useState("Aarav");
   const [person2, setPerson2] = useState("Anaya");
   const [couplePhoto, setCouplePhoto] = useState("/couple.png");
+  const handleShare = async () => {
+  const shareData = {
+    title: "Our Little Piece of Forever",
+    text: "A little piece of forever, made with love by VOWORA ❤️",
+    url: window.location.href,
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error("Sharing failed:", error);
+      }
+    }
+  } else {
+    await navigator.clipboard.writeText(window.location.href);
+    alert("Invitation link copied!");
+  }
+};
 
   const heartPath =
     "M100 175 C80 150 15 105 15 60 C15 20 65 5 100 55 C135 5 185 20 185 60 C185 105 120 150 100 175 Z";
@@ -392,12 +412,24 @@ export default function App() {
               A VOWORA LOVE STORY
             </p>
 
-            <button
-              onClick={() => setStep(0)}
-              className="mt-7 text-xs text-white/40 underline"
-            >
-              Replay our story
-            </button>
+            <div className="mt-8 flex flex-col items-center gap-5">
+
+  <button
+    onClick={handleShare}
+    className="flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-rose-300 to-amber-200 px-8 py-3 text-sm font-semibold tracking-wider text-[#321b2b] shadow-lg hover:scale-105 transition"
+  >
+    <Share2 size={18} />
+    SHARE OUR STORY
+  </button>
+
+  <button
+    onClick={() => setStep(0)}
+    className="text-xs text-white/40 underline"
+  >
+    Replay our story
+  </button>
+
+</div>
           </motion.section>
         )}
 
