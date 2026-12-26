@@ -16,12 +16,18 @@ export default function App() {
   const second = person2.trim() || "Someone special";
 
   const handlePhotoUpload = (event) => {
-    const file = event.target.files?.[0];
+  const file = event.target.files?.[0];
 
-    if (file) {
-      setCouplePhoto(URL.createObjectURL(file));
-    }
-  };
+  if (file) {
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setCouplePhoto(reader.result);
+    };
+
+    reader.readAsDataURL(file);
+  }
+};
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#080b19] text-white flex items-center justify-center px-5">
